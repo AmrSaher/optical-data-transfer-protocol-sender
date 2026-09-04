@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optical Data Transfer Protocol (ODTP) - Sender</title>
+
+    <style>
+        .hide {
+            display: none;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
+</head>
+<body class="bg-[#ececec]">
+    <header class="w-full bg-[#333333] p-3">
+        <h1 class="font-bold text-lg text-[#FF6600]">Optical Data Transfer Protocol</h1>
+    </header>
+
+    <main class="w-full pt-5 px-5">
+        <div class="w-full max-w-[900px] m-auto border border-[#CCC]">
+            <header class="w-full py-2 px-3 bg-[#f0f0f0] border-b border-[#CCC]">
+                <h2 class="font-bold">Publish Data</h2>
+            </header>
+            <div class="w-full bg-white p-3 flex flex-col gap-3">
+                <div class="w-full max-w-[500px] flex gap-2 items-center">
+                    <label for="format" class="text-[#555] text-sm font-bold min-w-[100px]">Format</label>
+                    <select id="format" class="border border-[#CCC] py-1 px-3 w-full">
+                        <option value="1">Text</option>
+                    </select>
+                </div>
+                <div class="w-full max-w-[500px] flex gap-2 items-center">
+                    <label for="payload" class="text-[#555] text-sm font-bold min-w-[100px]">Payload</label>
+                    <textarea id="payload" class="border border-[#CCC] py-1 px-3 w-full"></textarea>
+                </div>
+                <div class="flex gap-2">
+                    <span class="w-[100px]"></span>
+                    <button id="generate" class="border border-[#d55500] px-5 py-[1px] text-white bg-[#FF6600] font-bold rounded cursor-pointer">Generate</button>
+                    <button id="stop" class="hide border border-red-700 px-5 py-[1px] text-white bg-red-500 font-bold rounded cursor-pointer">Stop</button>
+                </div>
+                <div class="w-full bg-[#fafafa] flex items-center justify-center border border-[#CCC] rounded min-h-[250px]">
+                    <p class="text-[#999]" id="no-barcode-message">No barcode generated yet...</p>
+                    <svg id="barcode" class="hide"></svg>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/script.js"></script>
+</body>
+</html>
