@@ -2,7 +2,7 @@ const CHUNK_SIZE = 10;
 const FREQ = 1000;
 const META_TIME = 5000;
 
-const TICK = new Audio("/assets/barcode.mp3");
+const TICK = new Audio("./assets/barcode.mp3");
 
 let format = document.querySelector("#format");
 let payload = document.querySelector("#payload");
