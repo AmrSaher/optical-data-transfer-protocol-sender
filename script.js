@@ -1,5 +1,5 @@
 const CHUNK_SIZE = 10;
-const FREQ = 500;
+const FREQ = 1000;
 const META_TIME = 5000;
 
 const TICK = new Audio("/assets/barcode.mp3");
