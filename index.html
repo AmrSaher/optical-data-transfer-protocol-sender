@@ -12,7 +12,7 @@
     </style>
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body class="bg-[#ececec]">
     <header class="w-full bg-[#333333] p-3">
@@ -41,8 +41,8 @@
                     <button id="stop" class="hide border border-red-700 px-5 py-[1px] text-white bg-red-500 font-bold rounded cursor-pointer">Stop</button>
                 </div>
                 <div class="w-full bg-[#fafafa] flex items-center justify-center border border-[#CCC] rounded min-h-[250px]">
-                    <p class="text-[#999]" id="no-barcode-message">No barcode generated yet...</p>
-                    <svg id="barcode" class="hide"></svg>
+                    <p class="text-[#999]" id="no-qr-code-message">No QR code generated yet...</p>
+                    <div id="qr-code" class="hide"></div>
                 </div>
             </div>
         </div>

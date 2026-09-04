@@ -8,8 +8,13 @@ let format = document.querySelector("#format");
 let payload = document.querySelector("#payload");
 let generate = document.querySelector("#generate");
 let stop = document.querySelector("#stop");
-let barcode = document.querySelector("#barcode");
-let noBarcodeM = document.querySelector("#no-barcode-message");
+let qrCodeElement = document.querySelector("#qr-code");
+let noQrCodeM = document.querySelector("#no-qr-code-message");
+let qrCode = new QRCode(qrCodeElement, {
+    width: 220,
+    height: 220,
+    correctLevel: QRCode.CorrectLevel.M
+});
 
 function chunk(payload) {
     let chunks = [];
@@ -47,8 +52,8 @@ generate.addEventListener("click", async () => {
 
     switch (formatValue) {
         case "1":
-            noBarcodeM.classList.add("hide");
-            barcode.classList.remove("hide");
+            noQrCodeM.classList.add("hide");
+            qrCodeElement.classList.remove("hide");
             generate.classList.add("hide");
             stop.classList.remove("hide");
 
@@ -58,14 +63,14 @@ generate.addEventListener("click", async () => {
                 chunks: chunks.length
             };
 
-            JsBarcode("#barcode", "METADATA" + JSON.stringify(metadata));
+            qrCode.makeCode("METADATA" + JSON.stringify(metadata));
             playTick();
 
             await sleep(META_TIME);
             
             let index = 0;
             let interval = setInterval(() => {
-                JsBarcode("#barcode", JSON.stringify(chunks[index]));
+                qrCode.makeCode(JSON.stringify(chunks[index]));
                 playTick();
 
                 index++;
@@ -78,12 +83,12 @@ generate.addEventListener("click", async () => {
             stop.addEventListener("click", () => {
                 clearInterval(interval);
 
-                noBarcodeM.classList.remove("hide");
-                barcode.classList.add("hide");
+                noQrCodeM.classList.remove("hide");
+                qrCodeElement.classList.add("hide");
                 generate.classList.remove("hide");
                 stop.classList.add("hide");
 
-                JsBarcode("#barcode", "");
+                qrCode.clear();
             });
 
             break;
