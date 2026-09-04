@@ -60,10 +60,11 @@ generate.addEventListener("click", async () => {
             let chunks = chunk(payloadValue);
 
             let metadata = {
+                id: crypto.randomUUID(),
                 chunks: chunks.length
             };
 
-            qrCode.makeCode("METADATA" + JSON.stringify(metadata));
+            qrCode.makeCode(JSON.stringify(metadata));
             playTick();
 
             await sleep(META_TIME);
